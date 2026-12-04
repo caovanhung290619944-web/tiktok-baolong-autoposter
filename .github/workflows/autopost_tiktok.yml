@@ -1,0 +1,90 @@
+name: Auto Post TikTok - Bao Long vs Bao An
+
+on:
+  schedule:
+    # 06:00 (Ảnh cuộn), 09:00 (Video), 12:00 (Ảnh cuộn), 19:00 (Video tranh luận) giờ Việt Nam (UTC+7)
+    # Tương ứng UTC: 23:00 (06:00 VN), 02:00 (09:00 VN), 05:00 (12:00 VN), 12:00 (19:00 VN)
+    - cron: '0 23,2,5,12 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Khung giờ cần chạy (auto / 06 / 09 / 12 / 19)'
+        type: choice
+        default: auto
+        options:
+          - auto
+          - '06'
+          - '09'
+          - '12'
+          - '19'
+      dry_run:
+        description: 'Chạy thử (chỉ tạo ảnh/video & caption, KHÔNG đăng lên TikTok)'
+        type: boolean
+        default: false
+      tiktok_draft:
+        description: 'Đẩy vào mục Nháp (Draft) trên TikTok thay vì đăng công khai'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-baolong-autoposter
+  cancel-in-progress: false
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Vietnamese fonts and FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate TikTok content & publish via Zernio API
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_ACCOUNT_ID: ${{ secrets.ZERNIO_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          SLOT_OVERRIDE: ${{ inputs.slot || 'auto' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          TIKTOK_DRAFT: ${{ inputs.tiktok_draft || 'false' }}
+        run: python main.py
+
+      - name: Upload generated media for preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-post-media
+          path: |
+            output/carousel_*/*.jpg
+            output/tiktok_video_*.mp4
+            output/post_meta_*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Save posted history back to repository
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet posted_history.json; then
+            git add posted_history.json
+            git commit -m "chore: update posted_history.json"
+            git pull --rebase
+            git push
+          fi
