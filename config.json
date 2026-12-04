@@ -1,0 +1,121 @@
+{
+  "channel_name": "Bảo Long vs Bảo An",
+  "channel_handle": "@conlaken2025",
+  "channel_spoken_name": "Bảo Long với Bảo An",
+  "zernio_account_id": "6b12ceef96f4275e42744e6f",
+  "zernio_profile_id": "6b12cbddfcbec8e2ba8698c4",
+  "audience": "Phụ nữ Việt Nam 20-45 tuổi đang trong hôn nhân và nuôi dạy con nhỏ",
+  "default_hashtags": [
+    "#BaoLongvsBaoAn",
+    "#BoKenvsVoi",
+    "#xuhuong"
+  ],
+  "voice": {
+    "name": "vi-VN-HoaiMyNeural",
+    "morning_rate": "+10%",
+    "evening_rate": "+14%",
+    "pitch": "-1Hz"
+  },
+  "slots": {
+    "06": {
+      "label": "06:00 - Chia sẻ kinh nghiệm (Ảnh cuộn)",
+      "format": "carousel",
+      "slides_count": 3,
+      "theme": "warm_cream",
+      "pillar": "morning_experience",
+      "badge": "KINH NGHIỆM BUỔI SÁNG",
+      "cta": "Lưu lại để nhắc mình mỗi sáng • Theo dõi Bảo Long vs Bảo An",
+      "topics": [
+        "3 điều phụ nữ sau 30 tuổi mới thấm khi bước vào hôn nhân",
+        "Đừng cố làm người vợ hoàn hảo, hãy làm người vợ hạnh phúc",
+        "Cách giữ bình tĩnh trong 5 giây trước khi lỡ quát mắng con",
+        "Vì sao càng chiều chồng vô điều kiện, phụ nữ càng dễ tủi thân?",
+        "Nuôi con nhỏ không phải cuộc đua: ngừng so sánh con với con nhà người ta",
+        "3 ranh giới lành mạnh vợ chồng cần nói rõ từ sớm để đỡ tổn thương",
+        "Khi người mẹ mệt mỏi, con cảm nhận được trước cả khi mẹ nói ra",
+        "Học cách nhờ chồng phụ việc nhà mà không cần cằn nhằn",
+        "5 phút buổi sáng dành cho bản thân giúp mẹ cả ngày không cáu gắt",
+        "Hôn nhân bền lâu không phải không cãi nhau, mà là cách làm lành sau đó",
+        "Đừng đợi con lớn mới yêu thương bản thân: mẹ vui thì cả nhà mới ấm",
+        "Bài học lớn nhất khi nuôi con nhỏ: sự hiện diện quan trọng hơn đồ chơi đắt tiền",
+        "Cách nói chuyện với chồng khi cả hai đều đang áp lực tiền bạc",
+        "3 câu nói buổi sáng giúp con tự tin và nghe lời hơn hẳn",
+        "Phụ nữ lấy chồng rồi vẫn nhất định phải giữ 3 thứ của riêng mình"
+      ]
+    },
+    "09": {
+      "label": "09:00 - Chia sẻ kinh nghiệm sâu sắc (Video 9:16)",
+      "format": "video",
+      "theme": "warm_rose",
+      "pillar": "morning_deep_experience",
+      "badge": "CHIA SẺ KINH NGHIỆM",
+      "cta": "Bạn có thấy bóng dáng mình trong đó không? Bình luận nhé!",
+      "topics": [
+        "Sai lầm phổ biến của các bà mẹ trẻ: ôm hết việc vào mình rồi ấm ức một mình",
+        "Cách dạy con biết nhận lỗi mà không cần đòn roi hay la mắng",
+        "Hôn nhân sau khi có con: làm sao để hai vợ chồng không trở thành bạn cùng phòng",
+        "Vì sao nhiều phụ nữ hy sinh cả thanh xuân nhưng vẫn thấy cô đơn trong chính nhà mình",
+        "Kinh nghiệm rèn con tự lập từ nhỏ để mẹ nhàn hơn và con bản lĩnh hơn",
+        "3 dấu hiệu cho thấy bạn đang kiệt sức vì làm mẹ và cách tự cứu lấy mình",
+        "Khi vợ chồng bất đồng cách dạy con trước mặt con, nên xử lý thế nào cho khéo?",
+        "Độc lập tài chính không phải để chống lại chồng, mà để phụ nữ có tiếng nói và bình an",
+        "Kinh nghiệm giúp con bớt đòi điện thoại mà không cần giằng co khóc lóc",
+        "Cách để chồng tự nguyện chia sẻ việc chăm con mà không nghĩ đó là làm giúp vợ",
+        "Nuôi con bằng sự kiên nhẫn: những điều mẹ ước mình biết sớm hơn 5 năm",
+        "Vì sao lời xin lỗi của bố mẹ lại là bài học nhân cách đắt giá nhất cho con?",
+        "Giữ lửa hôn nhân khi con còn nhỏ: những cử chỉ nhỏ nhưng cực kỳ hiệu quả",
+        "Đừng biến nỗi lo của mẹ thành áp lực đè nặng lên tuổi thơ của con"
+      ]
+    },
+    "12": {
+      "label": "12:00 - Mẹo hay cho mẹ & gia đình (Ảnh cuộn)",
+      "format": "carousel",
+      "slides_count": 3,
+      "theme": "warm_terracotta",
+      "pillar": "noon_tips",
+      "badge": "MẸO HAY CHO MẸ",
+      "cta": "Bấm LƯU lại kẻo trôi • Gửi ngay cho hội chị em nhé!",
+      "topics": [
+        "3 mẹo chia quỹ chi tiêu gia đình cuối tháng vẫn dư tiền tiết kiệm",
+        "Mẹo 15 phút dọn nhà gọn tênh dù nhà có con nhỏ bày bừa liên tục",
+        "3 câu hỏi thay thế 'Hôm nay đi học có ngoan không?' giúp con kể chuyện cả buổi",
+        "Mẹo sơ chế đồ ăn đầu tuần giúp mẹ đi làm về chỉ mất 20 phút có mâm cơm ngon",
+        "3 mẹo dỗ con ngủ đúng giờ không cần bế rong mệt rã rời",
+        "Mẹo giao tiếp khéo để chồng nghe xong muốn làm việc nhà ngay lập tức",
+        "3 cách xử lý cực nhanh khi con ăn vạ giữa siêu thị mà mẹ không mất bình tĩnh",
+        "Mẹo sắp xếp tủ lạnh khoa học giúp thực phẩm tươi lâu gấp đôi, đỡ tốn tiền chợ",
+        "3 thói quen 5 phút mỗi tối giúp sáng hôm sau mẹ đưa con đi học không vội vàng",
+        "Mẹo giúp con hào hứng ăn rau củ mà không phải ép buộc hay dọa nạt",
+        "3 nguyên tắc mua sắm thông minh cho mẹ bỉm để không bị cháy ví vì săn sale",
+        "Mẹo kèm con học bài buổi tối không nước mắt, không tăng xông",
+        "3 cách giữ nhà luôn thơm tho sạch sẽ dù nuôi con nhỏ và nấu ăn hằng ngày",
+        "Mẹo phân chia việc nhà công bằng giữa hai vợ chồng không gây cãi vã"
+      ]
+    },
+    "19": {
+      "label": "19:00 - Chủ đề tranh luận buổi tối (Video 9:16)",
+      "format": "video",
+      "theme": "debate_red_black",
+      "pillar": "evening_debate",
+      "badge": "TRANH LUẬN TỐI NAY",
+      "cta": "Bạn đứng về phe nào? Bình luận quan điểm ngay bên dưới!",
+      "topics": [
+        "Vợ chồng có nên gộp chung toàn bộ tiền lương hay mỗi người giữ quỹ riêng?",
+        "Mẹ ở nhà chăm con toàn thời gian: là hy sinh lớn nhất hay dễ bị coi thường?",
+        "Nên nhờ ông bà nội ngoại chăm cháu hay gửi nhà trẻ sớm cho đỡ va chạm?",
+        "Chồng đi làm về mệt có quyền nằm bấm điện thoại để vợ một mình chăm con không?",
+        "Phụ nữ lấy chồng có nên giữ một khoản tiền phòng thân giấu chồng không?",
+        "Dạy con thời nay: nên nghiêm khắc có kỷ luật hay hoàn toàn mềm mỏng không mắng?",
+        "Khi vợ và mẹ chồng bất đồng, chồng im lặng là khôn ngoan hay là thiếu bản lĩnh?",
+        "Có nên kiểm tra điện thoại của chồng hay tôn trọng quyền riêng tư tuyệt đối?",
+        "Vợ kiếm nhiều tiền hơn chồng: hôn nhân dễ hạnh phúc hơn hay dễ rạn nứt hơn?",
+        "Nên cho con học thêm sớm để không thua bạn hay để con chơi trọn vẹn tuổi thơ?",
+        "Lấy chồng rồi có nên sống chung với bố mẹ chồng để tiết kiệm hay ra riêng bằng mọi giá?",
+        "Chồng giao hết lương cho vợ nhưng không làm việc nhà — các chị có chấp nhận không?",
+        "Có nên cố giữ một cuộc hôn nhân lạnh nhạt chỉ vì muốn con có đủ bố mẹ?",
+        "Sinh một con để nuôi thật tốt hay nhất định phải sinh hai con cho có anh có em?",
+        "Tết về nhà nội hay nhà ngoại trước: sao chuyện này năm nào cũng gây tranh cãi?"
+      ]
+    }
+  }
+}
