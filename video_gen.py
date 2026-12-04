@@ -139,13 +139,30 @@ def _fallback_phrase_timings(spoken: str, total_audio_dur: float) -> list[tuple[
     return [(i * step, (i + 1) * step, g) for i, g in enumerate(groups)]
 
 
+def _split_two_lines(text: str, max_line_chars: int = 22) -> str:
+    """Split subtitle text cleanly into 2 balanced lines using ASS \\N so it never overflows."""
+    words = text.split()
+    if len(text) <= max_line_chars or len(words) < 3:
+        return text
+    best_idx = len(words) // 2
+    best_diff = 10**9
+    for i in range(1, len(words)):
+        l1 = " ".join(words[:i])
+        l2 = " ".join(words[i:])
+        diff = abs(len(l1) - len(l2))
+        if diff < best_diff:
+            best_diff = diff
+            best_idx = i
+    return " ".join(words[:best_idx]) + r"\N" + " ".join(words[best_idx:])
+
+
 def _write_ass_subtitles(
     cues: list[tuple[float, float, str]],
     ass_path: Path,
     font_name: str,
     is_debate: bool = False,
 ) -> None:
-    # Positioned in TikTok safe zone: MarginV=420 (well above bottom caption bar), MarginR=130 (clear of right buttons)
+    # WrapStyle: 0 = smart balanced wrapping; MarginL=80, MarginR=160 keeps text well inside TikTok safe zone
     primary = "&H006CD6FF" if is_debate else "&H00FFFFFF"  # Gold/yellow-white for debate, crisp white for warm sharing
     outline = "&H00120810" if is_debate else "&H00261A16"
     back = "&H80000000"
@@ -153,11 +170,11 @@ def _write_ass_subtitles(
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 2
+WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},62,{primary},&H0000FFFF,{outline},{back},-1,0,0,0,100,100,0,0,1,4.5,1.5,2,80,140,470,1
+Style: Default,{font_name},54,{primary},&H0000FFFF,{outline},{back},-1,0,0,0,100,100,0,0,1,4.0,1.5,2,80,160,470,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -167,8 +184,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         clean = text.replace("{", "").replace("}", "").replace("\n", " ").strip()
         if not clean:
             continue
+        formatted = _split_two_lines(clean, max_line_chars=22)
         # Offset +0.2s to match audio adelay
-        lines.append(f"Dialogue: 0,{_format_ass_time(st + 0.2)},{_format_ass_time(en + 0.2)},Default,,0,0,0,,{clean}\n")
+        lines.append(f"Dialogue: 0,{_format_ass_time(st + 0.2)},{_format_ass_time(en + 0.2)},Default,,0,0,0,,{formatted}\n")
     ass_path.write_text("".join(lines), encoding="utf-8")
 
 
@@ -332,13 +350,21 @@ def _render_hud_overlay(
         lb = draw.textbbox((0, 0), l, font=font_h)
         ty += (lb[3] - lb[1]) + 18
 
-    # Subtle bottom CTA pill above TikTok caption overlay (y=1535..1615)
+    # Bottom CTA pill above TikTok caption overlay — auto-wrapped onto 1-2 lines so it never overflows
     font_cta = load_font(FONT_BOLD_CANDIDATES, 28)
     cta = strip_unsupported_emojis(cta_text)
     cta_bg = (24, 8, 12, 200) if is_debate else (74, 42, 32, 195)
     cta_fg = (255, 214, 108, 255) if is_debate else (255, 250, 245, 255)
-    draw.rounded_rectangle((LEFT_X, 1520, RIGHT_X, 1592), radius=24, fill=cta_bg)
-    draw.text((LEFT_X + 28, 1538), cta[:64], font=font_cta, fill=cta_fg)
+    cta_lines = wrap_text(draw, cta, font_cta, CARD_W - 60)[:2]
+    cta_text_h = sum((draw.textbbox((0, 0), l, font=font_cta)[3] - draw.textbbox((0, 0), l, font=font_cta)[1]) + 10 for l in cta_lines)
+    cta_top = 1520
+    cta_bot = cta_top + max(68, cta_text_h + 26)
+    draw.rounded_rectangle((LEFT_X, cta_top, RIGHT_X, cta_bot), radius=24, fill=cta_bg)
+    cy = cta_top + 16
+    for l in cta_lines:
+        draw.text((LEFT_X + 30, cy), l, font=font_cta, fill=cta_fg)
+        lb = draw.textbbox((0, 0), l, font=font_cta)
+        cy += (lb[3] - lb[1]) + 10
 
     # Small brand watermark top-right of card
     font_brand = load_font(FONT_REGULAR_CANDIDATES, 24)
